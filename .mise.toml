@@ -3,7 +3,7 @@ KUBECONFIG = "{{config_root}}/henesys.kubeconfig:{{config_root}}/ellinia.kubecon
 TALOSCONFIG = "{{config_root}}/henesys.talosconfig"
 
 [tools]
-"aqua:1password/cli" = "2.42.0"
+"aqua:1password/cli" = "2.43.0"
 "aqua:aws/aws-cli" = "2.42.2"
 "aqua:fluxcd/flux2" = "2.10.1"
 "aqua:gruntwork-io/terragrunt" = "1.2.3"
