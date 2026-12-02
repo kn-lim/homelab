@@ -22,7 +22,7 @@ TALOSCONFIG = "{{config_root}}/henesys.talosconfig"
 "aqua:trufflesecurity/trufflehog" = "3.100.1"
 "aqua:vmware-tanzu/velero" = "1.19.0"
 "github:fluxcd/flux-schema" = "0.18.0"
-"github:home-operations/flate" = "0.8.0"
+"github:home-operations/flate" = "0.8.1"
 "go" = "1.27.4"
 "go:github.com/aws/aws-lambda-go/cmd/build-lambda-zip" = "1.55.1"
 
