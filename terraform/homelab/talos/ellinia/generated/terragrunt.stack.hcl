@@ -12,9 +12,9 @@ stack "talos" {
 
       hardware_addr = "a0:ce:c8:ce:86:1e"
 
-      talos_version = "v1.14.6"
+      talos_version = "v1.14.7"
 
-      kubernetes_version = "v1.37.2"
+      kubernetes_version = "v1.37.3"
 
       system_extensions = [
         "siderolabs/amd-ucode",
