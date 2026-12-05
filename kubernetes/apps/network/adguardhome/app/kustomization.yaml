@@ -9,6 +9,6 @@ resources:
 
 images:
   - name: adguard/adguardhome
-    newTag: v1.0.0
+    newTag: v1.0.1
   - name: tailscale/tailscale
     newTag: v1.106.4
