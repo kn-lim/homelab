@@ -4,7 +4,7 @@ TALOSCONFIG = "{{config_root}}/henesys.talosconfig"
 
 [tools]
 "aqua:1password/cli" = "2.43.0"
-"aqua:aws/aws-cli" = "2.43.1"
+"aqua:aws/aws-cli" = "2.43.3"
 "aqua:fluxcd/flux2" = "2.10.1"
 "aqua:gruntwork-io/terragrunt" = "1.2.3"
 "aqua:hairyhenderson/gomplate" = "5.3.1"
