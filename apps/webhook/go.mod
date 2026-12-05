@@ -5,7 +5,7 @@ go 1.27
 require (
 	github.com/aws/aws-lambda-go v1.55.1
 	github.com/aws/aws-sdk-go-v2 v1.49.0
-	github.com/aws/aws-sdk-go-v2/config v1.33.25
+	github.com/aws/aws-sdk-go-v2/config v1.33.26
 	github.com/aws/aws-sdk-go-v2/service/sqs v1.53.3
 	github.com/google/go-github/v93 v93.0.0
 	go.yaml.in/yaml/v4 v4.0.0
