@@ -11,4 +11,4 @@ images:
   - name: adguard/adguardhome
     newTag: v1.0.0
   - name: tailscale/tailscale
-    newTag: v1.104.7
+    newTag: v1.106.4
