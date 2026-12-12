@@ -19,18 +19,14 @@ spec:
   storage:
     size: 50Gi
     storageClass: local-data
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie
   postgresql:
     shared_preload_libraries:
       - "vchord.so"
     extensions:
       - name: vchord
         image:
-          reference: ghcr.io/tensorchord/vchord-scratch:pg18-v1.1.1
-        dynamic_library_path:
-          - /usr/lib/postgresql/18/lib
-        extension_control_path:
-          - /usr/share/postgresql/18/
+          reference: ghcr.io/pgsty/cnpg/vchord:1.5.0-19
   # The password Secrets come from the <app>-db Kustomizations.
   managed:
     roles:
