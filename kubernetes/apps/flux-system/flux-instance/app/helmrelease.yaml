@@ -13,7 +13,7 @@ spec:
     instance:
       distribution:
         # renovate: datasource=docker depName=ghcr.io/fluxcd/flux-manifests
-        version: v2.10.1
+        version: v2.10.2
       components:
         - source-controller
         - kustomize-controller
