@@ -14,7 +14,7 @@ configurations:
 
 images:
   - name: alpine/curl
-    newTag: "8.23.0"
+    newTag: "8.24.0"
   - name: buildpack-deps
     newTag: "trixie-scm"
     digest: "sha256:4f34e1d673fdb65371de9f88bdd32c4e30152fe692b35604aef5c0b3c0e6da10"
