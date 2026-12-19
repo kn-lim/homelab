@@ -6,8 +6,8 @@
 
 # Homelab
 
-![Talos](https://img.shields.io/badge/talos-v1.14.7-FF7300?logo=talos&logoColor=white)
-![Kubernetes](https://img.shields.io/badge/kubernetes-v1.37.3-326CE5?logo=kubernetes&logoColor=white)
+![Talos](https://img.shields.io/badge/talos-v1.14.8-FF7300?logo=talos&logoColor=white)
+![Kubernetes](https://img.shields.io/badge/kubernetes-v1.37.4-326CE5?logo=kubernetes&logoColor=white)
 ![Go](https://img.shields.io/badge/go-v1.27-0e7fbf?logo=go&logoColor=white)
 
 A definitely over-engineered, but good enough homelab that handles my home infrastructure and Kubernetes clusters.

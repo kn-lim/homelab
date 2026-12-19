@@ -12,9 +12,9 @@ stack "talos" {
 
       hardware_addr = "52:54:00:fe:bd:6a"
 
-      talos_version = "v1.14.7"
+      talos_version = "v1.14.8"
 
-      kubernetes_version = "v1.37.3"
+      kubernetes_version = "v1.37.4"
 
       nvidia_gpu_enabled = true
 
