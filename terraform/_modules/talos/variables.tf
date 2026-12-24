@@ -8,12 +8,6 @@ variable "kubernetes_version" {
   default     = null
 }
 
-variable "nvidia_gpu_enabled" {
-  description = "Enable NVIDIA GPU support on Talos nodes"
-  type        = bool
-  default     = false
-}
-
 variable "system_extensions" {
   description = "List of official Talos system extensions to include in the image"
   type        = list(string)

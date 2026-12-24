@@ -48,7 +48,6 @@ No modules.
 | <a name="input_kubernetes_version"></a> [kubernetes\_version](#input\_kubernetes\_version) | Kubernetes version to pin in machine configuration | `string` | `null` | no |
 | <a name="input_node_data"></a> [node\_data](#input\_node\_data) | A map of node data | <pre>object({<br/>    controlplanes = map(object({<br/>      install_disk = string<br/>      hostname     = optional(string, "")<br/>    }))<br/>  })</pre> | n/a | yes |
 | <a name="input_node_subnet"></a> [node\_subnet](#input\_node\_subnet) | Node subnet for kubelet nodeIP validation | `string` | n/a | yes |
-| <a name="input_nvidia_gpu_enabled"></a> [nvidia\_gpu\_enabled](#input\_nvidia\_gpu\_enabled) | Enable NVIDIA GPU support on Talos nodes | `bool` | `false` | no |
 | <a name="input_pod_subnet"></a> [pod\_subnet](#input\_pod\_subnet) | Pod subnet for Kubernetes pods | `string` | n/a | yes |
 | <a name="input_service_subnet"></a> [service\_subnet](#input\_service\_subnet) | Service subnet for Kubernetes services | `string` | n/a | yes |
 | <a name="input_system_extensions"></a> [system\_extensions](#input\_system\_extensions) | List of official Talos system extensions to include in the image | `list(string)` | `[]` | no |

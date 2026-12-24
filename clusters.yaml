@@ -8,9 +8,6 @@ clusters:
     ## Kubernetes Version
     kubernetes_version: "v1.37.4"
 
-    ## NVIDIA GPU Support
-    nvidia_gpu_enabled: true
-
     ## Talos System Extensions
     system_extensions:
       - siderolabs/qemu-guest-agent
@@ -97,9 +94,6 @@ clusters:
 
     ## Kubernetes Version
     kubernetes_version: "v1.37.4"
-
-    ## NVIDIA GPU Support
-    nvidia_gpu_enabled: false
 
     ## Talos System Extensions
     system_extensions:

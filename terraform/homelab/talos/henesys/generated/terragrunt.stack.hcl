@@ -16,8 +16,6 @@ stack "talos" {
 
       kubernetes_version = "v1.37.4"
 
-      nvidia_gpu_enabled = true
-
       system_extensions = [
         "siderolabs/qemu-guest-agent",
       ]

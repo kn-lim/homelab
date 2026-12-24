@@ -55,8 +55,7 @@ resource "talos_machine_configuration_apply" "controlplane" {
         dns_server    = var.dns_server
         node_subnet   = var.node_subnet
       }),
-    ],
-    var.nvidia_gpu_enabled ? [file("${path.module}/patches/nvidia.yaml")] : []
+    ]
   )
 }
 

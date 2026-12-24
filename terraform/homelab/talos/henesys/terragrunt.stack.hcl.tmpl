@@ -24,10 +24,6 @@ stack "talos" {
 
       kubernetes_version = "{{ .kubernetes_version }}"
 {{- end }}
-{{- if (index . "nvidia_gpu_enabled") }}
-
-      nvidia_gpu_enabled = {{ .nvidia_gpu_enabled }}
-{{- end }}
 {{- if (index . "system_extensions") }}
 
       system_extensions = [

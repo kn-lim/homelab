@@ -7,10 +7,7 @@ data "talos_client_configuration" "default" {
 data "talos_image_factory_extensions_versions" "default" {
   talos_version = var.talos_version
   exact_filters = {
-    names = concat(
-      var.system_extensions,
-      var.nvidia_gpu_enabled ? ["siderolabs/nonfree-kmod-nvidia-lts", "siderolabs/nvidia-container-toolkit-lts"] : [],
-    )
+    names = var.system_extensions
   }
 }
 
