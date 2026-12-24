@@ -18,9 +18,6 @@ spec:
       env:
         - name: JELLYFIN_PublishedServerUrl
           value: "https://jellyfin.${LOCAL_DOMAIN}"
-    resources:
-      limits:
-        nvidia.com/gpu: "1"
 
     persistence:
       config:

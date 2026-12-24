@@ -187,7 +187,7 @@ clusters.yaml                       # single source of truth for each cluster
 
 | Device | Specs | OS | Function |
 | - | - | - | - |
-| `kerning` (Desktop) | AMD Ryzen 5 5600X, 64GB RAM, NVIDIA GTX 1080 (8GB VRAM) | Unraid 7 | NAS with Talos Linux VM |
+| `kerning` (Desktop) | AMD Ryzen 5 5600X, 64GB RAM | Unraid 7 | NAS with Talos Linux VM |
 | `ellinia` (Laptop) | Lenovo IdeaPad 5 Pro 14ACN6, AMD Ryzen 5 5600U, 16GB RAM | Talos Linux | Standalone Kubernetes Cluster |
 | Linksys Velop | - | - | Access Points |
 | UniFi Cloud Gateway Ultra | - | - | Router and Firewall |

@@ -42,11 +42,6 @@ spec:
           pod:
             annotations:
               backup.velero.io/backup-volumes-excludes: cache
-          containers:
-            main:
-              resources:
-                limits:
-                  nvidia.com/gpu: "1"
       persistence:
         cache:
           type: persistentVolumeClaim
