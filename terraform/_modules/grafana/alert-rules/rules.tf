@@ -201,18 +201,6 @@ locals {
       },
     ]
 
-    gpu = [
-      {
-        name      = "GPUTemperatureHigh"
-        expr      = "max by (cluster) (DCGM_FI_DEV_GPU_TEMP)"
-        op        = "gt"
-        threshold = 85
-        for       = "10m"
-        severity  = "warning"
-        summary   = "GPU temperature above 85C for 10 minutes."
-      },
-    ]
-
     meta = concat(
       [
         {

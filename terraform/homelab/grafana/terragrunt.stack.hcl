@@ -76,12 +76,6 @@ unit "dashboards" {
           "https://grafana.com/api/dashboards/20842/revisions/latest/download",
         ]
       }
-      # https://grafana.com/grafana/dashboards/12239-nvidia-dcgm-exporter-dashboard/
-      gpu = {
-        urls = [
-          "https://grafana.com/api/dashboards/12239/revisions/latest/download",
-        ]
-      }
       # https://grafana.com/grafana/dashboards/763-redis-dashboard-for-prometheus-redis-exporter-1-x/
       valkey = {
         urls = [
