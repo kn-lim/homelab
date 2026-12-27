@@ -39,11 +39,11 @@ spec:
                   secretKeyRef:
                     name: homepage-secret
                     key: jellyfin-api-key
-              HOMEPAGE_VAR_ROMM_API_TOKEN:
+              HOMEPAGE_VAR_ROMM_API_KEY:
                 valueFrom:
                   secretKeyRef:
                     name: homepage-secret
-                    key: romm-api-token
+                    key: romm-api-key
             probes:
               liveness: &probe
                 enabled: true

@@ -147,7 +147,7 @@ data:
             widget:
               type: romm
               url: https://romm.knlim.dev
-              key: "{{HOMEPAGE_VAR_ROMM_API_TOKEN}}"
+              key: "{{HOMEPAGE_VAR_ROMM_API_KEY}}"
               fields: ["platforms", "totalRoms", "saves", "totalfilesize"]
     - Home:
         - Home Assistant:
