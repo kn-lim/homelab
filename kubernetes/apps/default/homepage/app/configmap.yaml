@@ -134,11 +134,21 @@ data:
             href: https://immich.${TAILSCALE_TAILNET_NAME}.ts.net
             description: Photos
             siteMonitor: https://immich.knlim.dev
+            widget:
+              type: immich
+              url: https://immich.knlim.dev
+              key: "{{HOMEPAGE_VAR_IMMICH_API_KEY}}"
+              version: 2
         - RomM:
             icon: romm.png
             href: https://romm.${TAILSCALE_TAILNET_NAME}.ts.net
             description: Games
             siteMonitor: https://romm.knlim.dev
+            widget:
+              type: romm
+              url: https://romm.knlim.dev
+              key: "{{HOMEPAGE_VAR_ROMM_API_TOKEN}}"
+              fields: ["platforms", "totalRoms", "saves", "totalfilesize"]
     - Home:
         - Home Assistant:
             icon: home-assistant.png
