@@ -3,7 +3,7 @@ package ci
 import (
 	"slices"
 
-	"github.com/google/go-github/v93/github"
+	"github.com/google/go-github/v94/github"
 )
 
 // ChangedPaths returns the sorted, unique paths that the commits of a push added, removed, or modified.
