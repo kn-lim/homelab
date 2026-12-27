@@ -14,6 +14,7 @@ spec:
       homepage:
         annotations:
           configmap.reloader.stakater.com/auto: "true"
+          secret.reloader.stakater.com/auto: "true"
         containers:
           app:
             image:
@@ -28,6 +29,11 @@ spec:
               HOMEPAGE_ALLOWED_HOSTS:
                 value: "$(MY_POD_IP):3000,homepage.${LOCAL_DOMAIN},homepage.${TAILSCALE_TAILNET_NAME}.ts.net"
                 dependsOn: MY_POD_IP
+              HOMEPAGE_VAR_JELLYFIN_API_KEY:
+                valueFrom:
+                  secretKeyRef:
+                    name: homepage-secret
+                    key: jellyfin-api-key
             probes:
               liveness: &probe
                 enabled: true

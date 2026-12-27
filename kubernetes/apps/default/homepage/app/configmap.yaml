@@ -119,6 +119,16 @@ data:
             href: https://jellyfin.${TAILSCALE_TAILNET_NAME}.ts.net
             description: Movies and shows
             siteMonitor: https://jellyfin.knlim.dev
+            widget:
+              type: jellyfin
+              url: https://jellyfin.knlim.dev
+              key: "{{HOMEPAGE_VAR_JELLYFIN_API_KEY}}"
+              version: 2
+              enableBlocks: true
+              enableNowPlaying: true
+              enableMediaControl: false
+              fields: ["movies", "series", "episodes"]
+              showEpisodeNumber: true
         - Immich:
             icon: immich.png
             href: https://immich.${TAILSCALE_TAILNET_NAME}.ts.net
