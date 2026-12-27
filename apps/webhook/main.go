@@ -15,7 +15,7 @@ import (
 	"github.com/aws/aws-sdk-go-v2/aws"
 	"github.com/aws/aws-sdk-go-v2/config"
 	"github.com/aws/aws-sdk-go-v2/service/sqs"
-	"github.com/google/go-github/v93/github"
+	"github.com/google/go-github/v94/github"
 
 	"github.com/kn-lim/homelab/apps/webhook/pkg/ci"
 )
