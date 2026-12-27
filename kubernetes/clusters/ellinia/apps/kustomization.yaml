@@ -12,6 +12,7 @@ resources:
   - ../../../apps/ci/workflows/ks.yaml
   - ../../../apps/default
   - ../../../apps/default/home-assistant/ks.yaml
+  - ../../../apps/default/homepage/ks.yaml
   - ../../../apps/external-secrets
   - ../../../apps/flux-system
   - ../../../apps/kube-system
