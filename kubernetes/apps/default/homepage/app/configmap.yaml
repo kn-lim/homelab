@@ -9,22 +9,32 @@ data:
     title: LimNetwork
     theme: dark
     color: slate
+    cardBlur: md
     headerStyle: clean
     statusStyle: dot
     useEqualHeights: true
     layout:
-      - Clusters:
+      - Home:
+          style: row
+          columns: 1
+      - Calendar:
           style: row
           columns: 2
       - Media:
           style: row
           columns: 3
-      - Home:
+      - Clusters:
           style: row
-          columns: 3
-      - Admin:
+          columns: 2
+      - Monitoring:
           style: row
           columns: 4
+      - Databases:
+          style: row
+          columns: 2
+      - Infrastructure:
+          style: row
+          columns: 3
       - Links:
           style: row
           columns: 3
@@ -34,85 +44,52 @@ data:
         format:
           dateStyle: long
           timeStyle: short
+    # Without coordinates, the browser asks for the location.
+    - openmeteo:
+        units: imperial
+        timezone: America/Los_Angeles
+        cache: 15
+        format:
+          maximumFractionDigits: 0
   # Homepage runs on ellinia. The numbers for both clusters come from the central Prometheus on henesys.
   services.yaml: |
-    - Clusters:
-        - henesys:
-            icon: talos.png
-            href: https://flux-henesys.${TAILSCALE_TAILNET_NAME}.ts.net
-            description: Flux UI
-            widgets:
-              - type: prometheusmetric
-                url: https://prometheus.${TAILSCALE_TAILNET_NAME}.ts.net
-                refreshInterval: 30000
-                metrics:
-                  - label: CPU
-                    query: 100 * (1 - avg(rate(node_cpu_seconds_total{cluster="henesys",mode="idle"}[5m])))
-                    format:
-                      type: percent
-                  - label: Memory
-                    query: 100 * (1 - sum(node_memory_MemAvailable_bytes{cluster="henesys"}) / sum(node_memory_MemTotal_bytes{cluster="henesys"}))
-                    format:
-                      type: percent
-                  - label: Fullest disk
-                    query: max(100 * (1 - node_filesystem_avail_bytes{cluster="henesys",fstype=~"xfs|virtiofs"} / node_filesystem_size_bytes{cluster="henesys",fstype=~"xfs|virtiofs"}))
-                    format:
-                      type: percent
-                  - label: Pods not ready
-                    query: count((kube_pod_status_ready{cluster="henesys",condition="false"} == 1) unless on(namespace,pod) (kube_pod_status_phase{cluster="henesys",phase="Succeeded"} == 1)) or vector(0)
-                highlight:
-                  Pods not ready:
-                    numeric:
-                      - level: danger
-                        when: gt
-                        value: 0
-              - type: prometheusmetric
-                url: https://prometheus.${TAILSCALE_TAILNET_NAME}.ts.net
-                refreshInterval: 300000
-                metrics:
-                  - label: Last backup
-                    query: max(velero_backup_last_successful_timestamp{cluster="henesys"})
-                    format:
-                      type: relativeDate
-                      scale: 1000
-        - ellinia:
-            icon: talos.png
-            href: https://flux-ellinia.${TAILSCALE_TAILNET_NAME}.ts.net
-            description: Flux UI
-            widgets:
-              - type: prometheusmetric
-                url: https://prometheus.${TAILSCALE_TAILNET_NAME}.ts.net
-                refreshInterval: 30000
-                metrics:
-                  - label: CPU
-                    query: 100 * (1 - avg(rate(node_cpu_seconds_total{cluster="ellinia",mode="idle"}[5m])))
-                    format:
-                      type: percent
-                  - label: Memory
-                    query: 100 * (1 - sum(node_memory_MemAvailable_bytes{cluster="ellinia"}) / sum(node_memory_MemTotal_bytes{cluster="ellinia"}))
-                    format:
-                      type: percent
-                  - label: Fullest disk
-                    query: max(100 * (1 - node_filesystem_avail_bytes{cluster="ellinia",fstype=~"xfs|virtiofs"} / node_filesystem_size_bytes{cluster="ellinia",fstype=~"xfs|virtiofs"}))
-                    format:
-                      type: percent
-                  - label: Pods not ready
-                    query: count((kube_pod_status_ready{cluster="ellinia",condition="false"} == 1) unless on(namespace,pod) (kube_pod_status_phase{cluster="ellinia",phase="Succeeded"} == 1)) or vector(0)
-                highlight:
-                  Pods not ready:
-                    numeric:
-                      - level: danger
-                        when: gt
-                        value: 0
-              - type: prometheusmetric
-                url: https://prometheus.${TAILSCALE_TAILNET_NAME}.ts.net
-                refreshInterval: 300000
-                metrics:
-                  - label: Last backup
-                    query: max(velero_backup_last_successful_timestamp{cluster="ellinia"})
-                    format:
-                      type: relativeDate
-                      scale: 1000
+    - Home:
+        - Home Assistant:
+            icon: home-assistant.png
+            href: https://home-assistant.${TAILSCALE_TAILNET_NAME}.ts.net
+            description: Home automation
+            siteMonitor: http://home-assistant.default.svc.cluster.local:8123
+            widget:
+              type: homeassistant
+              url: http://home-assistant.default.svc.cluster.local:8123
+              key: "{{HOMEPAGE_VAR_HOME_ASSISTANT_API_KEY}}"
+    - Calendar:
+        - Month:
+            icon: mdi-calendar-month
+            widget:
+              type: calendar
+              view: monthly
+              firstDayInWeek: sunday
+              showTime: true
+              timezone: America/Los_Angeles
+              integrations:
+                - type: ical
+                  name: Calendar
+                  url: "{{HOMEPAGE_VAR_CALENDAR_ICAL_URL}}"
+                  color: sky
+        - Upcoming:
+            icon: mdi-calendar-clock
+            widget:
+              type: calendar
+              view: agenda
+              maxEvents: 10
+              showTime: true
+              timezone: America/Los_Angeles
+              integrations:
+                - type: ical
+                  name: Calendar
+                  url: "{{HOMEPAGE_VAR_CALENDAR_ICAL_URL}}"
+                  color: sky
     - Media:
         - Jellyfin:
             icon: jellyfin.png
@@ -149,50 +126,419 @@ data:
               url: https://romm.knlim.dev
               key: "{{HOMEPAGE_VAR_ROMM_API_KEY}}"
               fields: ["platforms", "totalRoms", "saves", "totalfilesize"]
-    - Home:
-        - Home Assistant:
-            icon: home-assistant.png
-            href: https://home-assistant.${TAILSCALE_TAILNET_NAME}.ts.net
-            description: Home automation
-            siteMonitor: http://home-assistant.default.svc.cluster.local:8123
-        - Vikunja:
-            icon: vikunja.png
-            href: https://vikunja.${TAILSCALE_TAILNET_NAME}.ts.net
-            description: Tasks
-            siteMonitor: https://vikunja.knlim.dev
-        - Otter Wiki:
-            icon: otter-wiki.png
-            href: https://wiki.${TAILSCALE_TAILNET_NAME}.ts.net
-            description: Notes
-            siteMonitor: https://wiki.knlim.dev
-    - Admin:
+    - Clusters:
+        - henesys:
+            icon: talos.png
+            href: https://flux-henesys.${TAILSCALE_TAILNET_NAME}.ts.net
+            description: Flux UI
+            widgets:
+              - type: prometheusmetric
+                url: https://prometheus.${TAILSCALE_TAILNET_NAME}.ts.net
+                refreshInterval: 30000
+                metrics:
+                  - label: CPU
+                    query: 100 * (1 - avg(rate(node_cpu_seconds_total{cluster="henesys",mode="idle"}[5m])))
+                    format:
+                      type: percent
+                  - label: Memory
+                    query: 100 * (1 - sum(node_memory_MemAvailable_bytes{cluster="henesys"}) / sum(node_memory_MemTotal_bytes{cluster="henesys"}))
+                    format:
+                      type: percent
+                  - label: System disk
+                    query: max(100 * (1 - node_filesystem_avail_bytes{cluster="henesys",mountpoint="/var"} / node_filesystem_size_bytes{cluster="henesys",mountpoint="/var"}))
+                    format:
+                      type: percent
+                highlight:
+                  Memory:
+                    numeric:
+                      - level: warn
+                        when: gt
+                        value: 90
+                  System disk:
+                    numeric:
+                      - level: warn
+                        when: gt
+                        value: 85
+              - type: prometheusmetric
+                url: https://prometheus.${TAILSCALE_TAILNET_NAME}.ts.net
+                refreshInterval: 30000
+                metrics:
+                  - label: Pods not ready
+                    query: count((kube_pod_status_ready{cluster="henesys",condition="false"} == 1) unless on(namespace,pod) (kube_pod_status_phase{cluster="henesys",phase="Succeeded"} == 1)) or 0 * count(kube_pod_status_ready{cluster="henesys"})
+                  - label: Flux failing
+                    query: count(flux_resource_info{cluster="henesys",ready="False",reason!="DependencyNotReady"}) or 0 * count(flux_resource_info{cluster="henesys"})
+                  - label: Secrets failing
+                    query: sum(externalsecret_status_condition{cluster="henesys",condition="Ready",status="False"})
+                  - label: Restarts 24h
+                    query: round(sum(increase(kube_pod_container_status_restarts_total{cluster="henesys"}[24h])))
+                highlight:
+                  Pods not ready:
+                    numeric:
+                      - level: danger
+                        when: gt
+                        value: 0
+                  Flux failing:
+                    numeric:
+                      - level: danger
+                        when: gt
+                        value: 0
+                  Secrets failing:
+                    numeric:
+                      - level: danger
+                        when: gt
+                        value: 0
+                  Restarts 24h:
+                    numeric:
+                      - level: warn
+                        when: gt
+                        value: 0
+              - type: prometheusmetric
+                url: https://prometheus.${TAILSCALE_TAILNET_NAME}.ts.net
+                refreshInterval: 300000
+                metrics:
+                  - label: Last backup
+                    query: max(velero_backup_last_successful_timestamp{cluster="henesys"})
+                    format:
+                      type: relativeDate
+                      scale: 1000
+                  - label: Cert days left
+                    query: floor(min((certmanager_certificate_expiration_timestamp_seconds{cluster="henesys"} - time()) / 86400))
+                highlight:
+                  Cert days left:
+                    numeric:
+                      - level: warn
+                        when: lt
+                        value: 14
+        - ellinia:
+            icon: talos.png
+            href: https://flux-ellinia.${TAILSCALE_TAILNET_NAME}.ts.net
+            description: Flux UI
+            widgets:
+              - type: prometheusmetric
+                url: https://prometheus.${TAILSCALE_TAILNET_NAME}.ts.net
+                refreshInterval: 30000
+                metrics:
+                  - label: CPU
+                    query: 100 * (1 - avg(rate(node_cpu_seconds_total{cluster="ellinia",mode="idle"}[5m])))
+                    format:
+                      type: percent
+                  - label: Memory
+                    query: 100 * (1 - sum(node_memory_MemAvailable_bytes{cluster="ellinia"}) / sum(node_memory_MemTotal_bytes{cluster="ellinia"}))
+                    format:
+                      type: percent
+                  - label: System disk
+                    query: max(100 * (1 - node_filesystem_avail_bytes{cluster="ellinia",mountpoint="/var"} / node_filesystem_size_bytes{cluster="ellinia",mountpoint="/var"}))
+                    format:
+                      type: percent
+                highlight:
+                  Memory:
+                    numeric:
+                      - level: warn
+                        when: gt
+                        value: 90
+                  System disk:
+                    numeric:
+                      - level: warn
+                        when: gt
+                        value: 85
+              - type: prometheusmetric
+                url: https://prometheus.${TAILSCALE_TAILNET_NAME}.ts.net
+                refreshInterval: 30000
+                metrics:
+                  - label: Pods not ready
+                    query: count((kube_pod_status_ready{cluster="ellinia",condition="false"} == 1) unless on(namespace,pod) (kube_pod_status_phase{cluster="ellinia",phase="Succeeded"} == 1)) or 0 * count(kube_pod_status_ready{cluster="ellinia"})
+                  - label: Flux failing
+                    query: count(flux_resource_info{cluster="ellinia",ready="False",reason!="DependencyNotReady"}) or 0 * count(flux_resource_info{cluster="ellinia"})
+                  - label: Secrets failing
+                    query: sum(externalsecret_status_condition{cluster="ellinia",condition="Ready",status="False"})
+                  - label: Restarts 24h
+                    query: round(sum(increase(kube_pod_container_status_restarts_total{cluster="ellinia"}[24h])))
+                highlight:
+                  Pods not ready:
+                    numeric:
+                      - level: danger
+                        when: gt
+                        value: 0
+                  Flux failing:
+                    numeric:
+                      - level: danger
+                        when: gt
+                        value: 0
+                  Secrets failing:
+                    numeric:
+                      - level: danger
+                        when: gt
+                        value: 0
+                  Restarts 24h:
+                    numeric:
+                      - level: warn
+                        when: gt
+                        value: 0
+              - type: prometheusmetric
+                url: https://prometheus.${TAILSCALE_TAILNET_NAME}.ts.net
+                refreshInterval: 300000
+                metrics:
+                  - label: Last backup
+                    query: max(velero_backup_last_successful_timestamp{cluster="ellinia"})
+                    format:
+                      type: relativeDate
+                      scale: 1000
+                  - label: Cert days left
+                    query: floor(min((certmanager_certificate_expiration_timestamp_seconds{cluster="ellinia"} - time()) / 86400))
+                  - label: Temperature
+                    query: max(node_hwmon_temp_celsius{cluster="ellinia"})
+                    refreshInterval: 30000
+                    format:
+                      type: number
+                      suffix: " °C"
+                      options:
+                        maximumFractionDigits: 0
+                highlight:
+                  Cert days left:
+                    numeric:
+                      - level: warn
+                        when: lt
+                        value: 14
+                  Temperature:
+                    numeric:
+                      - level: warn
+                        when: gt
+                        value: 80
+    - Monitoring:
         - Grafana:
             icon: grafana.png
             href: https://grafana.${TAILSCALE_TAILNET_NAME}.ts.net
             description: Dashboards and alerts
             siteMonitor: https://grafana.${TAILSCALE_TAILNET_NAME}.ts.net
+            widget:
+              type: prometheusmetric
+              url: https://prometheus.${TAILSCALE_TAILNET_NAME}.ts.net
+              refreshInterval: 30000
+              metrics:
+                - label: Firing
+                  query: sum(grafana_alerting_alerts{state="alerting"})
+                - label: Pending
+                  query: sum(grafana_alerting_alerts{state="pending"})
+                - label: Errors
+                  query: sum(grafana_alerting_alerts{state=~"error|nodata"})
+              highlight:
+                Firing:
+                  numeric:
+                    - level: danger
+                      when: gt
+                      value: 0
+                Pending:
+                  numeric:
+                    - level: warn
+                      when: gt
+                      value: 0
+                Errors:
+                  numeric:
+                    - level: warn
+                      when: gt
+                      value: 0
         - Prometheus:
             icon: prometheus.png
             href: https://prometheus.${TAILSCALE_TAILNET_NAME}.ts.net
             description: Metrics
             siteMonitor: https://prometheus.${TAILSCALE_TAILNET_NAME}.ts.net
+            widget:
+              type: prometheusmetric
+              url: https://prometheus.${TAILSCALE_TAILNET_NAME}.ts.net
+              refreshInterval: 30000
+              metrics:
+                - label: Targets up
+                  query: count(up == 1)
+                - label: Targets down
+                  query: count(up == 0) or 0 * count(up)
+              highlight:
+                Targets down:
+                  numeric:
+                    - level: danger
+                      when: gt
+                      value: 0
         - Argo Workflows:
             icon: argo-cd.png
             href: https://argo-workflows.${TAILSCALE_TAILNET_NAME}.ts.net
             description: CI
             siteMonitor: http://argo-workflows-server.argo.svc.cluster.local:2746
-        - AdGuard Home:
-            icon: adguard-home.png
-            href: https://adguard.${TAILSCALE_TAILNET_NAME}.ts.net
-            description: DNS
+            widget:
+              type: prometheusmetric
+              url: https://prometheus.${TAILSCALE_TAILNET_NAME}.ts.net
+              refreshInterval: 30000
+              metrics:
+                - label: Running
+                  query: sum(argo_workflows_gauge{phase="Running"})
+                - label: Failed
+                  query: sum(argo_workflows_gauge{phase=~"Error|Failed"})
+              highlight:
+                Failed:
+                  numeric:
+                    - level: danger
+                      when: gt
+                      value: 0
+        - GitHub:
+            icon: github-light.png
+            href: https://github.com/pulls
+            description: Open pull requests
+            # Page 1000 is always empty, so visitors get the count but no pull request titles.
+            widgets:
+              - type: customapi
+                url: https://api.github.com/search/issues?q=repo:kn-lim/homelab+is:pr+is:open&per_page=1&page=1000
+                method: GET
+                refreshInterval: 300000
+                headers:
+                  Authorization: Bearer {{HOMEPAGE_VAR_GITHUB_API_KEY}}
+                  User-Agent: homepage
+                mappings:
+                  - field: total_count
+                    label: homelab
+              - type: customapi
+                url: https://api.github.com/search/issues?q=repo:kn-lim/infrastructure+is:pr+is:open&per_page=1&page=1000
+                method: GET
+                refreshInterval: 300000
+                headers:
+                  Authorization: Bearer {{HOMEPAGE_VAR_GITHUB_API_KEY}}
+                  User-Agent: homepage
+                mappings:
+                  - field: total_count
+                    label: infrastructure
+    - Databases:
+        - PostgreSQL:
+            icon: postgresql.png
+            description: Database
+            widget:
+              type: prometheusmetric
+              url: https://prometheus.${TAILSCALE_TAILNET_NAME}.ts.net
+              refreshInterval: 30000
+              metrics:
+                - label: Down
+                  query: 1 - (sum(cnpg_collector_up) or vector(0))
+                - label: Connections
+                  query: 100 * sum(cnpg_backends_total) / max(cnpg_pg_settings_setting{name="max_connections"})
+                  format:
+                    type: percent
+                - label: Size
+                  query: sum(cnpg_pg_database_size_bytes)
+                  format:
+                    type: bytes
+              highlight:
+                Down:
+                  numeric:
+                    - level: danger
+                      when: gt
+                      value: 0
+                Connections:
+                  numeric:
+                    - level: warn
+                      when: gt
+                      value: 80
+        - Valkey:
+            icon: valkey.png
+            description: Cache
+            widget:
+              type: prometheusmetric
+              url: https://prometheus.${TAILSCALE_TAILNET_NAME}.ts.net
+              refreshInterval: 30000
+              metrics:
+                - label: Down
+                  query: 1 - (sum(redis_up) or vector(0))
+                - label: Clients
+                  query: sum(redis_connected_clients)
+                - label: Memory
+                  query: sum(redis_memory_used_bytes)
+                  format:
+                    type: bytes
+              highlight:
+                Down:
+                  numeric:
+                    - level: danger
+                      when: gt
+                      value: 0
+    - Infrastructure:
+        - Unraid:
+            icon: unraid.png
+            href: https://kerning.${TAILSCALE_TAILNET_NAME}.ts.net
+            description: Storage host
+            siteMonitor: https://kerning.knlim.dev
+            widget:
+              type: unraid
+              url: https://kerning.knlim.dev
+              key: "{{HOMEPAGE_VAR_UNRAID_API_KEY}}"
+              pool1: data
+              fields: ["status", "arrayUsedPercent", "pool1UsedPercent", "notifications"]
+              highlight:
+                status:
+                  string:
+                    - level: danger
+                      when: equals
+                      value: Started
+                      negate: true
+                arrayUsedPercent:
+                  numeric:
+                    - level: warn
+                      when: gt
+                      value: 85
+                pool1UsedPercent:
+                  numeric:
+                    - level: warn
+                      when: gt
+                      value: 85
+                notifications:
+                  numeric:
+                    - level: warn
+                      when: gt
+                      value: 0
+        - UniFi:
+            icon: unifi.png
+            href: https://unifi.ui.com
+            description: Network
+            siteMonitor: https://10.1.2.1
+            widget:
+              type: unifi
+              url: https://10.1.2.1
+              key: "{{HOMEPAGE_VAR_UNIFI_API_KEY}}"
+        - Tailscale:
+            icon: tailscale-light.png
+            href: https://console.tailscale.com/admin/machines
+            description: Tailnet
+            widget:
+              type: prometheusmetric
+              url: https://prometheus.${TAILSCALE_TAILNET_NAME}.ts.net
+              refreshInterval: 30000
+              metrics:
+                - label: henesys
+                  query: sum(kube_pod_status_ready{cluster="henesys",namespace="network",pod=~"ts-.*",condition="true"})
+                - label: ellinia
+                  query: sum(kube_pod_status_ready{cluster="ellinia",namespace="network",pod=~"ts-.*",condition="true"})
+                - label: Not ready
+                  query: sum(kube_pod_status_ready{namespace="network",pod=~"ts-.*",condition="false"})
+              highlight:
+                Not ready:
+                  numeric:
+                    - level: danger
+                      when: gt
+                      value: 0
   bookmarks.yaml: |
     - Links:
-        - GitHub:
-            - icon: github.png
+        - homelab:
+            - icon: github-light.png
               href: https://github.com/kn-lim/homelab
+        - infrastructure:
+            - icon: github-light.png
+              href: https://github.com/kn-lim/infrastructure
+        - AdGuard Home:
+            - icon: adguard-home.png
+              href: https://adguard.${TAILSCALE_TAILNET_NAME}.ts.net
+              description: DNS
         - Cloudflare:
             - icon: cloudflare.png
               href: https://dash.cloudflare.com
-        - Tailscale:
-            - icon: tailscale.png
-              href: https://login.tailscale.com/admin/machines
+        - Vikunja:
+            - icon: vikunja.png
+              href: https://vikunja.${TAILSCALE_TAILNET_NAME}.ts.net
+              description: Tasks
+        - Otter Wiki:
+            - icon: otter-wiki.png
+              href: https://wiki.${TAILSCALE_TAILNET_NAME}.ts.net
+              description: Notes

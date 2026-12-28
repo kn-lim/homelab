@@ -3,6 +3,7 @@ kind: Kustomization
 
 resources:
   - ./configmap.yaml
+  - ./externalsecret-custom-js.yaml
   - ./externalsecret.yaml
   - ./helmrelease.yaml
   - ./httproute.yaml

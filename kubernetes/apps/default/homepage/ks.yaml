@@ -1,4 +1,4 @@
-# The API keys of the widgets come from 1Password.
+# The API keys and the calendar link of the widgets come from 1Password.
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 
