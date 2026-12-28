@@ -1,0 +1,14 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: GitRepository
+
+metadata:
+  name: kubelet-serving-cert-approver
+
+spec:
+  interval: 1h
+  ignore: |
+    /*
+    !/deploy/
+  ref:
+    tag: v0.12.1
+  url: https://github.com/alex1989hu/kubelet-serving-cert-approver
