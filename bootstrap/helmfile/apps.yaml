@@ -53,6 +53,10 @@ releases:
     inherit:
       - template: default
     needs: ["kube-system/coredns"]
+    # The ServiceMonitor CRD does not exist yet. Flux turns the ServiceMonitor on after cluster-crds is ready.
+    values:
+      - serviceMonitor:
+          create: false
 
   - name: flux-instance
     namespace: flux-system

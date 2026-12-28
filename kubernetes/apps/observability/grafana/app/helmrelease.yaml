@@ -36,6 +36,9 @@ spec:
         token_url: "https://idp.${TAILSCALE_TAILNET_NAME}.ts.net/token"
         api_url: "https://idp.${TAILSCALE_TAILNET_NAME}.ts.net/userinfo"
 
+    serviceMonitor:
+      enabled: true
+
     persistence:
       enabled: true
       existingClaim: grafana
