@@ -4,16 +4,11 @@ stack "dreamingway-bot" {
   path = "dreamingway-bot"
 
   values = {
-    name             = "dreamingway-bot"
-    admin_role_users = ""
-
-    discord_api_version = "10"
+    name = "dreamingway-bot"
 
     credential = {
       vault_name  = "Homelab"
       secret_name = "dreamingway-bot"
     }
-
-    debug = "false"
   }
 }

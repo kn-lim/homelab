@@ -4,19 +4,15 @@ stack "lplaziv-bot" {
   path = "lplaziv-bot"
 
   values = {
-    name             = "lplaziv-bot"
-    admin_role_users = ""
+    name = "lplaziv-bot"
 
+    admin_role           = "Maintainers"
     enable_counter_table = true
-    counter_admin_role   = "Maintainers"
-
-    discord_api_version = "10"
+    games                = ["MC", "PZ"]
 
     credential = {
       vault_name  = "Homelab"
       secret_name = "lplaziv-bot"
     }
-
-    debug = "false"
   }
 }

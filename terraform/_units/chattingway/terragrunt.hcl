@@ -16,6 +16,7 @@ inputs = {
   # endpoint_timeout = 3
   # task_timeout = 300
   # ec2_instance_arns = []
+  # ssm_instance_arns = []
   tags = local.tags
 }
 

@@ -20,9 +20,17 @@ unit "chattingway" {
 
       mock_outputs = {
         fields = {
-          application_id = "application_id"
-          public_key     = "public_key"
-          token          = "token"
+          public_key           = "public_key"
+          token                = "token"
+          cloudflare_api_token = "cloudflare_api_token"
+          cloudflare_zone_id   = "cloudflare_zone_id"
+        }
+        sections = {
+          for game in try(values.games, []) : game => {
+            address        = "address"
+            container_name = "container_name"
+            instance_arn   = "arn:aws:ec2:us-west-2:123456789012:instance/i-mock"
+          }
         }
       }
 
@@ -32,22 +40,31 @@ unit "chattingway" {
     inputs = {
       enable_counter_table = try(values.enable_counter_table, false)
 
+      # Each game in values.games, for example "MC", is a section of the 1Password item with the fields that the mock outputs list.
+      # The name of the section is the prefix of the environment variables.
+      ec2_instance_arns = [for game in try(values.games, []) : dependency.onepassword-secret-read.outputs.sections[game]["instance_arn"]]
+      ssm_instance_arns = [for game in try(values.games, []) : dependency.onepassword-secret-read.outputs.sections[game]["instance_arn"]]
+
       endpoint_environment_variables = {
-        ADMIN_ROLE_USERS           = values.admin_role_users
-        DEBUG                      = values.debug
-        DISCORD_BOT_APPLICATION_ID = dependency.onepassword-secret-read.outputs.fields["application_id"]
-        DISCORD_BOT_PUBLIC_KEY     = dependency.onepassword-secret-read.outputs.fields["public_key"]
-        DISCORD_BOT_TOKEN          = dependency.onepassword-secret-read.outputs.fields["token"]
-        TASK_FUNCTION_NAME         = "${values.name}-task"
+        DISCORD_BOT_PUBLIC_KEY = dependency.onepassword-secret-read.outputs.fields["public_key"]
+        TASK_FUNCTION_NAME     = "${values.name}-task"
       }
 
-      task_environment_variables = {
-        COUNTER_DISCORD_ADMIN_ROLE = try(values.counter_admin_role, "")
-        COUNTER_TABLE_NAME         = "${values.name}-counters"
-        DEBUG                      = values.debug
-        DISCORD_API_VERSION        = values.discord_api_version
-        DISCORD_BOT_TOKEN          = dependency.onepassword-secret-read.outputs.fields["token"]
-      }
+      task_environment_variables = merge(
+        {
+          COUNTER_DISCORD_ADMIN_ROLE = try(values.admin_role, "")
+          COUNTER_TABLE_NAME         = "${values.name}-counters"
+          DISCORD_BOT_TOKEN          = dependency.onepassword-secret-read.outputs.fields["token"]
+        },
+        [for game in try(values.games, []) : {
+          CLOUDFLARE_API_TOKEN         = dependency.onepassword-secret-read.outputs.fields["cloudflare_api_token"]
+          CLOUDFLARE_ZONE_ID           = dependency.onepassword-secret-read.outputs.fields["cloudflare_zone_id"]
+          "${game}_ADDRESS"            = dependency.onepassword-secret-read.outputs.sections[game]["address"]
+          "${game}_CONTAINER_NAME"     = dependency.onepassword-secret-read.outputs.sections[game]["container_name"]
+          "${game}_DISCORD_ADMIN_ROLE" = try(values.admin_role, "")
+          "${game}_INSTANCE_ID"        = split("/", dependency.onepassword-secret-read.outputs.sections[game]["instance_arn"])[1]
+        }]...
+      )
     }
   }
 
