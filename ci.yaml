@@ -34,11 +34,11 @@ terraform:
         - *onepassword-read
         - terraform/_modules/grafana
         - terraform/_units/grafana
-    # - stack: terraform/aws/us-west-2/lplaziv-bot
-    #   whenModified:
-    #     - *onepassword-read
-    #     - terraform/_stacks/dreamingway-bot
-    #     - terraform/_units/chattingway
+    - stack: terraform/aws/us-west-2/lplaziv-bot
+      whenModified:
+        - *onepassword-read
+        - terraform/_stacks/dreamingway-bot
+        - terraform/_units/chattingway
     - stack: terraform/homelab/talos/ellinia
       whenModified:
         - *onepassword-read
