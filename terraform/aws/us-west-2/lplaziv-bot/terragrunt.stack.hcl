@@ -7,7 +7,6 @@ stack "lplaziv-bot" {
     name = "lplaziv-bot"
 
     admin_role           = "Maintainers"
-    enable_counter_table = true
     games                = ["MC", "PZ"]
 
     credential = {
