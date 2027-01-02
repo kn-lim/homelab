@@ -37,6 +37,9 @@ spec:
         value: ""
       - name: commands
         value: "[]"
+      # The sensor sets it to the workflow description. It stays empty for a manual run.
+      - name: trigger
+        value: ""
 
   volumes:
     - name: mise
@@ -93,4 +96,4 @@ spec:
                 - name: commands
                   value: "{{workflow.parameters.commands}}"
                 - name: trigger
-                  value: "{{workflow.annotations.workflows.argoproj.io/description}}"
+                  value: "{{workflow.parameters.trigger}}"

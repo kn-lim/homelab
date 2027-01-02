@@ -24,7 +24,7 @@ spec:
             default: ""
           - name: commands
             default: ""
-          # The workflow description. The sensor sets it to "Triggered by ..." for a downstream run.
+          # The trigger parameter of the workflow. The sensor sets it to "Triggered by ..." for a downstream run.
           - name: trigger
             default: ""
           - name: repo

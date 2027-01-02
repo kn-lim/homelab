@@ -41,6 +41,8 @@ spec:
                       value: ""
                     - name: commands
                       value: "[]"
+                    - name: trigger
+                      value: ""
           parameters:
             - src:
                 dependencyName: sqs-dep
@@ -65,6 +67,10 @@ spec:
                 dataKey: body.commands
                 value: "[]"
               dest: spec.arguments.parameters.4.value
+            - src:
+                dependencyName: sqs-dep
+                dataTemplate: '{{ with .Input.body.trigger }}Triggered by {{ .repo }} @ {{ .commit | trunc 7 }}{{ else }}Commit range `{{ .Input.body.before | default "" | trunc 7 }}..{{ .Input.body.after | default "" | trunc 7 }}`{{ end }}'
+              dest: spec.arguments.parameters.5.value
             - src:
                 dependencyName: sqs-dep
                 dataTemplate: 'ci-{{ .Input.body.repo | splitList "/" | last | lower | replace "_" "-" | replace "." "-" }}-'
